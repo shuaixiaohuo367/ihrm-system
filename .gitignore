@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Flask instance (database files)
+instance/
+
+# Testing
+.pytest_cache/
+reports/
+logs/
+*.log
+
+# Node
+node_modules/
+dist/
+
+# Uploads
+.uploads/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Claude Code
+.claude/settings.local.json

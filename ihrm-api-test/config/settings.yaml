@@ -1,0 +1,41 @@
+env: dev
+
+test:
+  base_url: "https://test-api.ihrm.com"
+  timeout: 30
+  retry_times: 2
+  database:
+    host: "test-db.ihrm.com"
+    port: 3306
+    username: "test_user"
+    password: "test_password"
+    name: "ihrm_test"
+
+staging:
+  base_url: "https://staging-api.ihrm.com"
+  timeout: 30
+  retry_times: 2
+  database:
+    host: "staging-db.ihrm.com"
+    port: 3306
+    username: "staging_user"
+    password: "staging_password"
+    name: "ihrm_staging"
+
+dev:
+  base_url: "http://localhost:5000"
+  timeout: 30
+  retry_times: 2
+  database:
+    host: "localhost"
+    port: 3306
+    username: "root"
+    password: "root"
+    name: "ihrm_dev"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "logs/ihrm_test.log"
+  max_bytes: 10485760
+  backup_count: 5

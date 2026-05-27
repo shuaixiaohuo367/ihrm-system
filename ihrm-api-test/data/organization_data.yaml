@@ -1,0 +1,124 @@
+create_department_cases:
+  - name: "正常创建-根部门"
+    payload:
+      name: "研发部"
+      code: "RD001"
+      parent_id: null
+    expect_code: 201
+    expect_success: true
+    expect_contains:
+      - "id"
+      - "name"
+
+  - name: "正常创建-子部门"
+    payload:
+      name: "前端组"
+      code: "FE001"
+      parent_id: 1
+    expect_code: 201
+    expect_success: true
+
+  - name: "异常创建-部门名称为空"
+    payload:
+      name: ""
+      code: "TEST001"
+    expect_code: 400
+    expect_success: false
+
+  - name: "异常创建-部门编码为空"
+    payload:
+      name: "测试部门"
+      code: ""
+    expect_code: 400
+    expect_success: false
+
+  - name: "异常创建-父部门不存在"
+    payload:
+      name: "测试部门"
+      code: "TEST001"
+      parent_id: 99999
+    expect_code: 404
+    expect_success: false
+
+get_department_cases:
+  - name: "正常查询-存在的部门"
+    department_id: "placeholder_id"
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "id"
+      - "name"
+
+  - name: "异常查询-不存在的部门"
+    department_id: "nonexistent_id"
+    expect_code: 404
+    expect_success: false
+
+update_department_cases:
+  - name: "正常修改-修改部门名称"
+    department_id: "placeholder_id"
+    payload:
+      name: "新部门名称"
+    expect_code: 200
+    expect_success: true
+
+  - name: "异常修改-不存在的部门"
+    department_id: "nonexistent_id"
+    payload:
+      name: "新名称"
+    expect_code: 404
+    expect_success: false
+
+delete_department_cases:
+  - name: "正常删除-存在的部门"
+    department_id: "placeholder_id"
+    expect_code: 200
+    expect_success: true
+
+  - name: "异常删除-不存在的部门"
+    department_id: "nonexistent_id"
+    expect_code: 404
+    expect_success: false
+
+list_department_cases:
+  - name: "正常查询-查询所有部门"
+    params:
+      page: 1
+      page_size: 10
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "data"
+
+organization_tree_cases:
+  - name: "正常查询-获取组织树"
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "tree"
+
+create_position_cases:
+  - name: "正常创建-岗位"
+    payload:
+      name: "高级工程师"
+      code: "SE001"
+      department_id: 1
+    expect_code: 201
+    expect_success: true
+    expect_contains:
+      - "id"
+
+  - name: "异常创建-岗位名称为空"
+    payload:
+      name: ""
+      code: "TEST001"
+    expect_code: 400
+    expect_success: false
+
+list_position_cases:
+  - name: "正常查询-查询所有岗位"
+    params:
+      page: 1
+      page_size: 10
+    expect_code: 200
+    expect_success: true

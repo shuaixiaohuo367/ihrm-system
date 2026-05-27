@@ -1,0 +1,146 @@
+create_template_cases:
+  - name: "正常创建-考核模板"
+    payload:
+      name: "季度考核模板"
+      description: "用于季度绩效评估"
+      category: "quarterly"
+      max_score: 100
+    expect_code: 201
+    expect_success: true
+    expect_contains:
+      - "id"
+      - "name"
+
+  - name: "异常创建-模板名称为空"
+    payload:
+      name: ""
+      description: "描述"
+      category: "quarterly"
+    expect_code: 400
+    expect_success: false
+
+  - name: "异常创建-分类不合法"
+    payload:
+      name: "测试模板"
+      description: "描述"
+      category: "invalid_category"
+    expect_code: 400
+    expect_success: false
+
+get_template_cases:
+  - name: "正常查询-存在的模板"
+    template_id: "placeholder_id"
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "id"
+      - "name"
+
+  - name: "异常查询-不存在的模板"
+    template_id: "nonexistent_id"
+    expect_code: 404
+    expect_success: false
+
+update_template_cases:
+  - name: "正常修改-修改模板"
+    template_id: "placeholder_id"
+    payload:
+      name: "新模板名称"
+      description: "新描述"
+    expect_code: 200
+    expect_success: true
+
+delete_template_cases:
+  - name: "正常删除-存在的模板"
+    template_id: "placeholder_id"
+    expect_code: 200
+    expect_success: true
+
+  - name: "异常删除-不存在的模板"
+    template_id: "nonexistent_id"
+    expect_code: 404
+    expect_success: false
+
+submit_review_cases:
+  - name: "正常提交-评分"
+    payload:
+      employee_id: "placeholder_emp_id"
+      template_id: 1
+      score: 85
+      comments: "表现良好"
+      review_date: "2024-03-15"
+    expect_code: 201
+    expect_success: true
+    expect_contains:
+      - "id"
+
+  - name: "异常提交-员工不存在"
+    payload:
+      employee_id: "nonexistent_emp_id"
+      template_id: 1
+      score: 85
+      comments: "测试"
+    expect_code: 404
+    expect_success: false
+
+  - name: "异常提交-分数超出范围"
+    payload:
+      employee_id: "placeholder_emp_id"
+      template_id: 1
+      score: 150
+      comments: "测试"
+    expect_code: 400
+    expect_success: false
+
+get_review_cases:
+  - name: "正常查询-存在的评分"
+    review_id: "placeholder_id"
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "id"
+      - "score"
+
+  - name: "异常查询-不存在的评分"
+    review_id: "nonexistent_id"
+    expect_code: 404
+    expect_success: false
+
+list_review_cases:
+  - name: "正常查询-查询所有评分"
+    params:
+      page: 1
+      page_size: 10
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "data"
+      - "total"
+
+approve_review_cases:
+  - name: "正常审批-通过"
+    review_id: "placeholder_id"
+    payload:
+      approve: true
+      comments: "同意"
+    expect_code: 200
+    expect_success: true
+
+  - name: "正常审批-拒绝"
+    review_id: "placeholder_id"
+    payload:
+      approve: false
+      comments: "需要改进"
+    expect_code: 200
+    expect_success: true
+
+statistics_cases:
+  - name: "正常查询-获取统计数据"
+    params:
+      start_date: "2024-01-01"
+      end_date: "2024-03-31"
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "average_score"
+      - "total_count"

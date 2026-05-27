@@ -1,0 +1,167 @@
+create_cases:
+  - name: "正常创建-包含所有必填字段"
+    payload:
+      name: "张三"
+      mobile: "13800138000"
+      email: "zhangsan@test.com"
+      department_id: 1
+      position: "工程师"
+    expect_code: 201
+    expect_success: true
+    expect_contains:
+      - "id"
+      - "name"
+
+  - name: "正常创建-包含全部字段"
+    payload:
+      name: "李四"
+      mobile: "13800138001"
+      email: "lisi@test.com"
+      department_id: 1
+      position: "产品经理"
+      employment_date: "2024-01-01"
+      status: 1
+    expect_code: 201
+    expect_success: true
+
+  - name: "异常创建-姓名为空"
+    payload:
+      name: ""
+      mobile: "13800138000"
+      email: "test@test.com"
+      department_id: 1
+      position: "工程师"
+    expect_code: 400
+    expect_success: false
+
+  - name: "异常创建-部门不存在"
+    payload:
+      name: "测试员工"
+      mobile: "13800138000"
+      email: "test@test.com"
+      department_id: 99999
+      position: "工程师"
+    expect_code: 404
+    expect_success: false
+
+  - name: "异常创建-邮箱格式错误"
+    payload:
+      name: "测试员工"
+      mobile: "13800138000"
+      email: "invalid-email"
+      department_id: 1
+      position: "工程师"
+    expect_code: 400
+    expect_success: false
+
+  - name: "异常创建-手机号格式错误"
+    payload:
+      name: "测试员工"
+      mobile: "123"
+      email: "test@test.com"
+      department_id: 1
+      position: "工程师"
+    expect_code: 400
+    expect_success: false
+
+get_cases:
+  - name: "正常查询-存在的员工"
+    employee_id: "placeholder_id"
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "id"
+      - "name"
+
+  - name: "异常查询-不存在的员工"
+    employee_id: "nonexistent_id"
+    expect_code: 404
+    expect_success: false
+
+update_cases:
+  - name: "正常修改-修改姓名"
+    employee_id: "placeholder_id"
+    payload:
+      name: "修改后的姓名"
+    expect_code: 200
+    expect_success: true
+
+  - name: "正常修改-修改多个字段"
+    employee_id: "placeholder_id"
+    payload:
+      name: "新姓名"
+      position: "高级工程师"
+    expect_code: 200
+    expect_success: true
+
+  - name: "异常修改-不存在的员工"
+    employee_id: "nonexistent_id"
+    payload:
+      name: "新姓名"
+    expect_code: 404
+    expect_success: false
+
+  - name: "异常修改-部门不存在"
+    employee_id: "placeholder_id"
+    payload:
+      department_id: 99999
+    expect_code: 404
+    expect_success: false
+
+delete_cases:
+  - name: "正常删除-存在的员工"
+    employee_id: "placeholder_id"
+    expect_code: 200
+    expect_success: true
+
+  - name: "异常删除-不存在的员工"
+    employee_id: "nonexistent_id"
+    expect_code: 404
+    expect_success: false
+
+list_cases:
+  - name: "正常查询-查询所有员工"
+    params:
+      page: 1
+      page_size: 10
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "data"
+      - "total"
+
+  - name: "正常查询-分页查询"
+    params:
+      page: 1
+      page_size: 5
+    expect_code: 200
+    expect_success: true
+
+status_change_cases:
+  - name: "正常状态变更-启用到禁用"
+    employee_id: "placeholder_id"
+    status: 0
+    expect_code: 200
+    expect_success: true
+
+  - name: "正常状态变更-禁用到启用"
+    employee_id: "placeholder_id"
+    status: 1
+    expect_code: 200
+    expect_success: true
+
+search_cases:
+  - name: "正常搜索-按姓名搜索"
+    keyword: "张"
+    expect_code: 200
+    expect_success: true
+
+  - name: "正常搜索-按工号搜索"
+    keyword: "EMP001"
+    expect_code: 200
+    expect_success: true
+
+  - name: "异常搜索-关键词为空"
+    keyword: ""
+    expect_code: 400
+    expect_success: false

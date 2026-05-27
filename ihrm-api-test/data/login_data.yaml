@@ -1,0 +1,84 @@
+login_cases:
+  - name: "正常登录-正确用户名密码"
+    username: "admin"
+    password: "admin123"
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "token"
+
+  - name: "异常登录-错误密码"
+    username: "admin"
+    password: "wrongpassword"
+    expect_code: 401
+    expect_success: false
+    expect_message_contains:
+      - "密码"
+      - "错误"
+
+  - name: "异常登录-用户不存在"
+    username: "nonexistent_user"
+    password: "anypassword"
+    expect_code: 404
+    expect_success: false
+    expect_message_contains:
+      - "用户"
+      - "不存在"
+
+  - name: "异常登录-空用户名"
+    username: ""
+    password: "password123"
+    expect_code: 400
+    expect_success: false
+    expect_message_contains:
+      - "参数"
+      - "不能为空"
+
+  - name: "异常登录-空密码"
+    username: "admin"
+    password: ""
+    expect_code: 400
+    expect_success: false
+    expect_message_contains:
+      - "参数"
+      - "不能为空"
+
+  - name: "异常登录-用户名包含特殊字符"
+    username: "admin@#$%"
+    password: "password123"
+    expect_code: 400
+    expect_success: false
+
+token_cases:
+  - name: "Token验证-有效Token"
+    token_type: "valid"
+    expect_code: 200
+    expect_success: true
+
+  - name: "Token验证-无效Token"
+    token_type: "invalid"
+    expect_code: 401
+    expect_success: false
+
+  - name: "Token验证-过期Token"
+    token_type: "expired"
+    expect_code: 401
+    expect_success: false
+
+  - name: "Token刷新-有效refresh_token"
+    token_type: "valid_refresh"
+    expect_code: 200
+    expect_success: true
+    expect_contains:
+      - "token"
+
+logout_cases:
+  - name: "正常登出-已登录状态"
+    login_before: true
+    expect_code: 200
+    expect_success: true
+
+  - name: "异常登出-未登录状态"
+    login_before: false
+    expect_code: 401
+    expect_success: false
