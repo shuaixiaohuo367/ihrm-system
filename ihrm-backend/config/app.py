@@ -1,7 +1,7 @@
 from flask import Flask
 from flask_cors import CORS
 from config.settings import config
-from config.extensions import db, jwt
+from config.extensions import db, jwt, migrate
 
 def create_app(config_name='default'):
     app = Flask(__name__)
@@ -9,6 +9,7 @@ def create_app(config_name='default'):
 
     db.init_app(app)
     jwt.init_app(app)
+    migrate.init_app(app, db)
     CORS(app, resources={r"/api/*": {"origins": "*"}})
 
     from api.auth import auth_bp
